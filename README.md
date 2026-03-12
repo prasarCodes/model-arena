@@ -141,6 +141,28 @@ cd /Users/pratyaysarkar/Documents/code/python/fastapi
 
 - `http://127.0.0.1:8000`
 
+## Deploying To Render
+
+This repo includes a [render.yaml](/Users/pratyaysarkar/Documents/code/python/fastapi/render.yaml) blueprint for a single Render web service.
+
+How it works:
+
+- Render installs Python dependencies from `requirements.txt`
+- Render starts FastAPI with `uvicorn main:app --host 0.0.0.0 --port $PORT`
+- FastAPI serves the already-built frontend from `static/`
+
+Deploy steps:
+
+1. Push the latest repo to GitHub.
+2. In Render, create a new Blueprint or Web Service from this repository.
+3. Confirm the service uses the settings from `render.yaml`.
+4. Deploy.
+
+Important:
+
+- If you change frontend code, run `npm run build` inside `frontend/` and commit the updated `static/` assets before redeploying.
+- This setup is fine for demos and personal use, but it is not suitable for public multi-user production because API keys are stored in the browser.
+
 ## API Reference
 
 ### `POST /api/chat`
